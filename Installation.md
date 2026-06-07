@@ -7,17 +7,17 @@
 
 ```bash
 composer require aqu1les/laravel-trail
+php artisan migrate
 ```
 
-The service provider auto-registers itself, the routes, and the `Trail` facade. There's nothing to add to `config/app.php`.
+That's the whole install. Trail's migrations are auto-loaded, so `migrate` creates the `trail_events` and `trail_aggregates` tables with no publish step. The service provider auto-registers the routes, the `Trail` facade, and the maintenance schedule. There's nothing to add to `config/app.php`.
 
-## Publish and run the migration
+## Guided install (optional)
 
-Trail stores events in a `trail_events` table. Publish the migration and run it:
+`trail:install` publishes the config, assets and agent skill, and scaffolds the dashboard gate at `app/Providers/TrailServiceProvider.php`:
 
 ```bash
-php artisan vendor:publish --tag="trail-migrations"
-php artisan migrate
+php artisan trail:install
 ```
 
 ## Publish the config (optional)
@@ -29,6 +29,15 @@ php artisan vendor:publish --tag="trail-config"
 ```
 
 This drops `config/trail.php` into your app. See [[Configuration]] for every option.
+
+## Own the migrations (optional)
+
+Auto-loading is enough for most apps. Publish the migrations only if you want to edit them - once published, your copies run and the bundled ones are skipped:
+
+```bash
+php artisan vendor:publish --tag="trail-migrations"
+php artisan migrate
+```
 
 ## Publish the design-system source (optional)
 

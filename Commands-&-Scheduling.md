@@ -5,7 +5,7 @@ the package.
 
 | Command | What it does |
 | --- | --- |
-| `trail:install` | Publishes the config, migrations and assets in one step |
+| `trail:install` | Publishes config, assets and the agent skill, and scaffolds the dashboard gate |
 | `trail:aggregate` | Recomputes the pre-computed aggregates that back the dashboard |
 | `trail:prune` | Deletes events and aggregates past the retention window |
 
@@ -15,15 +15,16 @@ the package.
 php artisan trail:install
 ```
 
-Publishes `config/trail.php`, the migrations, and the compiled assets (`--force`). After it runs,
-apply the migrations and protect the dashboard:
+Publishes `config/trail.php`, the compiled assets (`--force`) and the agent skill, then scaffolds
+`app/Providers/TrailServiceProvider.php` (and registers it) so you have an obvious place to open the
+dashboard gate. It does not publish migrations - those are auto-loaded. After it runs:
 
 ```bash
 php artisan migrate
 ```
 
 ```php
-// AppServiceProvider::boot()
+// app/Providers/TrailServiceProvider.php (scaffolded for you)
 use Trail\Trail\Trail;
 
 Trail::auth(fn ($request) => $request->user()?->isAdmin() ?? false);
@@ -50,18 +51,22 @@ Deletes events older than `retention.events_days` and aggregates older than
 
 ## Scheduling
 
-Run aggregation hourly and pruning daily:
+You don't wire these up - Trail auto-registers them on the scheduler: `trail:aggregate` hourly and
+`trail:prune` daily. Toggle either off in config:
 
 ```php
-// routes/console.php (Laravel 11+)
-use Illuminate\Support\Facades\Schedule;
-
-Schedule::command('trail:aggregate')->hourly();
-Schedule::command('trail:prune')->daily();
+// config/trail.php
+'schedule' => [
+    'aggregate' => true,
+    'prune'     => true,
+],
 ```
 
-Make sure the scheduler itself is running in production:
+You only need the scheduler itself running in production:
 
 ```
 * * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
 ```
+
+Prefer to manage the timing yourself? Set both to `false` and register the commands in
+`routes/console.php` as usual.

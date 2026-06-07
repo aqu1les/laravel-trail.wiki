@@ -4,10 +4,10 @@ means they expect some infrastructure.
 
 ## Checklist
 
-1. **Run the migration.**
+1. **Install and migrate.** Migrations are auto-loaded, so this is all it takes:
 
    ```bash
-   php artisan vendor:publish --tag="trail-migrations"
+   composer require aqu1les/laravel-trail
    php artisan migrate
    ```
 
@@ -37,26 +37,25 @@ means they expect some infrastructure.
    connection, set `TRAIL_INGEST_BUFFER=memory`.
 
 5. **Protect the dashboard.** The auth gate only opens in `local` by default - in production you get
-   a 403 until you define who's allowed:
+   a 403 until you define who's allowed. `php artisan trail:install` scaffolds
+   `app/Providers/TrailServiceProvider.php` for exactly this:
 
    ```php
-   // AppServiceProvider::boot()
+   // app/Providers/TrailServiceProvider.php
    use Trail\Trail\Trail;
 
    Trail::auth(fn ($request) => $request->user()?->isAdmin() ?? false);
    ```
 
-6. **Schedule aggregation and pruning** so the dashboard stays fast and data doesn't grow forever:
+6. **Make sure the scheduler runs.** Aggregation (`trail:aggregate`, hourly) and pruning
+   (`trail:prune`, daily) are auto-registered - you don't wire them up. You only need the scheduler
+   itself running:
 
-   ```php
-   // routes/console.php
-   use Illuminate\Support\Facades\Schedule;
-
-   Schedule::command('trail:aggregate')->hourly();
-   Schedule::command('trail:prune')->daily();
+   ```
+   * * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
    ```
 
-   See [[Commands & Scheduling]].
+   Toggle either job via `config('trail.schedule')`. See [[Commands & Scheduling]].
 
 ## Why the defaults need infrastructure
 
