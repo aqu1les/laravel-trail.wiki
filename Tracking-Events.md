@@ -58,6 +58,11 @@ Both are free-form JSON arrays, but they answer different questions:
 
 Use `withContext()` to attach context; it merges, so you can call it more than once.
 
+During a routed HTTP request, Trail also fills `context` automatically with the request `url`,
+`method` and `referrer` — plus the IP and user agent according to your [[Privacy]] settings. Your
+`withContext()` values are merged on top and win on conflicts. Nothing is captured in console
+commands or queue workers.
+
 ## Reading events back
 
 Events are plain Eloquent models. Query them through the actor relation:
@@ -75,3 +80,17 @@ TrailEvent::query()->where('name', 'order.placed')->sum('value');
 ```
 
 Each event has: `uuid`, `name`, `subject_type`, `subject_id`, `session_id`, `properties`, `context`, `value`, `occurred_at`, `created_at`. `properties` and `context` are cast to arrays; `value` is cast to `decimal:4`; `occurred_at` and `created_at` are Carbon instances.
+
+### Fluent read helpers
+
+The facade also exposes a small read API — handy in controllers and Livewire components:
+
+```php
+Trail::events()->for($user)->between($start, $end)->get();   // Eloquent collection
+Trail::events()->for($user)->paginate(25);                   // LengthAwarePaginator
+Trail::count('order.placed')->today();                       // int
+Trail::funnel(['signup', 'activated', 'purchase']);          // conversion report
+```
+
+`Trail::events()` and `Trail::count()` return an `EventQuery` (`for`, `anonymous`, `named`,
+`between`, `get`, `paginate`, `count`, `today`, `toBuilder`).

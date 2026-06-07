@@ -20,11 +20,13 @@ The data you'd want to answer "who churned, and what did they do right before" a
 **Getting started**
 - [[Installation]] — Composer, migrations, requirements.
 - [[Quick Start]] — three steps from install to reading events back.
+- [[Going to Production]] — the checklist: worker, auth gate, scheduling.
 
 **Usage**
-- [[Tracking Events]] — the full fluent `track` API.
+- [[Tracking Events]] — the full fluent `track` API and read helpers.
 - [[Polymorphic Actors]] — the `HasTrail` trait and the actor resolver.
-- [[Recording Modes]] — sync, queue, and custom recorders.
+- [[Recording Modes]] — sync, queue, ingest, and custom recorders.
+- [[Commands & Scheduling]] — `trail:aggregate`, `trail:prune`, `trail:install`.
 
 **Dashboard**
 - [[The Dashboard]] — the routes Trail registers under `/trail`.

@@ -22,7 +22,8 @@ The database connection used to store trail data. `null` means the app's default
 'recorder' => env('TRAIL_RECORDER', 'queue'),
 ```
 
-How events are written: `sync`, `queue`, or `ingest`. See [[Recording Modes]]. `ingest` is **Coming soon** — use `sync` or `queue` today.
+How events are written: `sync`, `queue`, or `ingest`. See [[Recording Modes]]. Default is `queue`,
+which needs a worker running (`php artisan queue:work`).
 
 ## `queue`
 
@@ -35,17 +36,20 @@ How events are written: `sync`, `queue`, or `ingest`. See [[Recording Modes]]. `
 
 Which queue connection and queue name the `queue` recorder dispatches to. `null` connection = your default. Only relevant when `recorder` is `queue`.
 
-## `ingest` — Coming soon
+## `ingest`
 
 ```php
 'ingest' => [
-    'buffer'         => env('TRAIL_INGEST_BUFFER', 'redis'),
+    'buffer'         => env('TRAIL_INGEST_BUFFER', 'redis'), // redis | memory
     'flush_at'       => 100,
     'flush_interval' => 5,
 ],
 ```
 
-Settings for the batched ingest recorder: which buffer to use, how many events trigger a flush, and the max seconds between flushes. These are read by the `ingest` driver, which isn't shipped yet — see [[Roadmap & Status]].
+Settings for the batched `ingest` recorder. **`buffer`** picks where events accumulate: `redis`
+(default, buffers across requests — needs a Redis connection) or `memory` (per-request).
+**`flush_at`** is how many buffered events trigger a bulk insert. (`flush_interval` is reserved for a
+future time-based flush.) Only relevant when `recorder` is `ingest` — see [[Recording Modes]].
 
 ## `subject`
 
@@ -82,7 +86,9 @@ See [[The Dashboard]].
 ],
 ```
 
-- **`page_views`** — automatic page-view tracking. Off by default. The middleware that powers it is **Coming soon** — flipping this to `true` doesn't track page views yet.
+- **`page_views`** — automatic page-view tracking. Off by default. Set it to `true` and Trail pushes
+  its `TrackPageView` middleware onto the `web` group, recording a `page.viewed` event per GET
+  request (respecting the `ignore` list).
 - **`ignore`** — URL patterns excluded from automatic capture, so Trail never tracks its own dashboard or your debug tooling.
 
 ## `privacy`
@@ -110,4 +116,5 @@ See [[Privacy]].
 ],
 ```
 
-How long to keep raw events and pre-computed aggregates, in days. These values are read by the pruning command — which is **Coming soon**. Today they declare intent; nothing deletes data automatically yet. See [[Roadmap & Status]].
+How long to keep raw events and pre-computed aggregates, in days. The `trail:prune` command reads
+these and deletes anything older. Schedule it to enforce the window — see [[Commands & Scheduling]].

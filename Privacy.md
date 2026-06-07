@@ -30,7 +30,8 @@ Each event row holds: `name`, `subject_type`/`subject_id`, `session_id`, `proper
 ],
 ```
 
-How long raw events and aggregates are meant to live. The automatic pruning that enforces these windows is **Coming soon** — today these values declare intent but nothing deletes data on its own. See [[Roadmap & Status]].
+How long raw events and aggregates live. The `trail:prune` command deletes anything past these
+windows — schedule it daily to enforce them. See [[Commands & Scheduling]].
 
 ## Your responsibility
 
