@@ -1,4 +1,4 @@
-Trail ships three Artisan commands. They're registered automatically — no setup beyond installing
+Trail ships three Artisan commands. They're registered automatically - no setup beyond installing
 the package.
 
 ## The commands
@@ -37,7 +37,7 @@ php artisan trail:aggregate --period=day --since="2 days"
 
 Rolls raw events up into the `trail_aggregates` table (count, unique subjects, summed value) per
 bucket. `--period` is `hour|day|week|month` (default `day`); `--since` is how far back to recompute
-(default `2 days`). It's idempotent — re-running it updates existing buckets via upsert.
+(default `2 days`). It's idempotent - re-running it updates existing buckets via upsert.
 
 ### `trail:prune`
 

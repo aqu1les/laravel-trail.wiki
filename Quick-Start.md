@@ -2,7 +2,7 @@ Three steps: mark your actor, record an event, read it back.
 
 ## 1. Add the trait to your actor
 
-Whatever you consider the "actor" — usually your `User` — gets the `HasTrail` trait:
+Whatever you consider the "actor" - usually your `User` - gets the `HasTrail` trait:
 
 ```php
 use Trail\Trail\Concerns\HasTrail;
@@ -27,7 +27,7 @@ Trail::track('product.viewed', ['sku' => $product->sku]);
 $user->track('profile.updated', ['field' => 'avatar']);
 ```
 
-When you call `Trail::track()` without naming an actor, Trail resolves one from the configured resolver — `auth()->user()` by default.
+When you call `Trail::track()` without naming an actor, Trail resolves one from the configured resolver - `auth()->user()` by default.
 
 Use a `domain.action` naming convention (`order.placed`, `onboarding.step_completed`). It keeps your event list readable and your funnels easy to build.
 

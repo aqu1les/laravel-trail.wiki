@@ -1,4 +1,4 @@
-Trail ships a small design system: a layer of `--trail-*` CSS custom properties (a zinc neutral ramp with a rose accent) plus a Tailwind v4 `@theme` bridge that turns those tokens into utilities. The tokens are the *entire* customization surface — nothing downstream hardcodes a hex value, so overriding a variable retones everything that reads it.
+Trail ships a small design system: a layer of `--trail-*` CSS custom properties (a zinc neutral ramp with a rose accent) plus a Tailwind v4 `@theme` bridge that turns those tokens into utilities. The tokens are the *entire* customization surface - nothing downstream hardcodes a hex value, so overriding a variable retones everything that reads it.
 
 The navigable showcase lives at `/trail`.
 
@@ -15,11 +15,11 @@ php artisan vendor:publish --tag="trail-styles"
 @import "trail/styles.css";
 ```
 
-`styles.css` is a pure entry point — it only `@import`s the token files, the `@theme` bridge, and the components. That single import brings in everything.
+`styles.css` is a pure entry point - it only `@import`s the token files, the `@theme` bridge, and the components. That single import brings in everything.
 
 ## Without a build
 
-You can also link the stylesheet directly — the dashboard itself does this so it renders on a fresh install with zero `vendor:publish`:
+You can also link the stylesheet directly - the dashboard itself does this so it renders on a fresh install with zero `vendor:publish`:
 
 ```html
 <link rel="stylesheet" href="trail/styles.css">
@@ -44,9 +44,9 @@ Override any `--trail-*` variable *after* the import. Nothing else has to change
 
 What you can retone this way (full list in the published `tokens/` files):
 
-- **Colors** — `--trail-bg`, `--trail-surface`, `--trail-border`, `--trail-text`, `--trail-accent` (+ `-hover`/`-active`/`-fg`/`-subtle`), semantic `--trail-success`/`-danger`/`-warning`/`-info`, and a six-color chart palette.
-- **Typography** — `--trail-font-sans`, `--trail-font-mono`, a px type scale, line heights, tracking, weights.
-- **Foundations** — radius, a 4px spacing scale, control/row/sidebar/header sizing, elevation shadows, motion durations and easings.
+- **Colors** - `--trail-bg`, `--trail-surface`, `--trail-border`, `--trail-text`, `--trail-accent` (+ `-hover`/`-active`/`-fg`/`-subtle`), semantic `--trail-success`/`-danger`/`-warning`/`-info`, and a six-color chart palette.
+- **Typography** - `--trail-font-sans`, `--trail-font-mono`, a px type scale, line heights, tracking, weights.
+- **Foundations** - radius, a 4px spacing scale, control/row/sidebar/header sizing, elevation shadows, motion durations and easings.
 
 ## The Tailwind utilities
 
@@ -75,4 +75,4 @@ Dark is the default theme. Light and dark are both defined; the dark palette act
 
 ## Where it renders
 
-The `/trail` route renders the design-system showcase — a navigable page that proves the token layer and the `.trail-*` component classes render correctly. Use it as a live reference while theming. The data screens that will be built on top of it are still **Coming soon** (see [[The Dashboard]]).
+The `/trail` route renders the design-system showcase - a navigable page that proves the token layer and the `.trail-*` component classes render correctly. Use it as a live reference while theming. The data screens that will be built on top of it are still **Coming soon** (see [[The Dashboard]]).

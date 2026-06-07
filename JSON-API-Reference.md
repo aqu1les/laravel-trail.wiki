@@ -1,10 +1,10 @@
-All three endpoints live under `config('trail.path')` (default `trail`), behind the dashboard auth gate (see [[The Dashboard]]). Everything is JSON. Dates are ISO-8601. `value` is a decimal and serializes as a **string** (e.g. `"97.0000"`) — call `parseFloat` on it in the client.
+All three endpoints live under `config('trail.path')` (default `trail`), behind the dashboard auth gate (see [[The Dashboard]]). Everything is JSON. Dates are ISO-8601. `value` is a decimal and serializes as a **string** (e.g. `"97.0000"`) - call `parseFloat` on it in the client.
 
 Legend: ✅ shipped today · 🆕 part of the frozen contract, not yet returned by the backend (the UI mocks it until then).
 
 ## `GET /api/events` ✅
 
-The events explorer — and the timeline for a single actor (just filter by `subject_*`). Returns a standard Laravel paginator, newest first.
+The events explorer - and the timeline for a single actor (just filter by `subject_*`). Returns a standard Laravel paginator, newest first.
 
 **Query params:** `name`, `subject_type`, `subject_id`, `session_id`, `from`, `to`, `per_page` (default 50), `page`, `order` (`asc|desc`, default `desc`).
 
@@ -75,4 +75,4 @@ The standard Laravel envelope: **403** when the auth gate denies the request, **
 
 ## A note on the contract
 
-The API contract is frozen and changes are additive only — keys already published here are never renamed, removed, or retyped. New keys may appear. Build against it with confidence.
+The API contract is frozen and changes are additive only - keys already published here are never renamed, removed, or retyped. New keys may appear. Build against it with confidence.

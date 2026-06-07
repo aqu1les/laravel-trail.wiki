@@ -4,7 +4,7 @@ Publish the config to tune Trail:
 php artisan vendor:publish --tag="trail-config"
 ```
 
-This drops `config/trail.php` into your app. Because the file is published into your codebase, you override values by editing it directly — no environment variables required for things like the subject model. The `env()` defaults are there for values that genuinely vary by deploy.
+This drops `config/trail.php` into your app. Because the file is published into your codebase, you override values by editing it directly - no environment variables required for things like the subject model. The `env()` defaults are there for values that genuinely vary by deploy.
 
 Here's every option.
 
@@ -47,9 +47,9 @@ Which queue connection and queue name the `queue` recorder dispatches to. `null`
 ```
 
 Settings for the batched `ingest` recorder. **`buffer`** picks where events accumulate: `redis`
-(default, buffers across requests — needs a Redis connection) or `memory` (per-request).
+(default, buffers across requests - needs a Redis connection) or `memory` (per-request).
 **`flush_at`** is how many buffered events trigger a bulk insert. (`flush_interval` is reserved for a
-future time-based flush.) Only relevant when `recorder` is `ingest` — see [[Recording Modes]].
+future time-based flush.) Only relevant when `recorder` is `ingest` - see [[Recording Modes]].
 
 ## `subject`
 
@@ -60,8 +60,8 @@ future time-based flush.) Only relevant when `recorder` is `ingest` — see [[Re
 ],
 ```
 
-- **`resolver`** — how Trail discovers the actor when `track()` is called without `for()`. Any callable returning an Eloquent model (or `null`).
-- **`model`** — the model treated as the "default" actor for screens that list actors.
+- **`resolver`** - how Trail discovers the actor when `track()` is called without `for()`. Any callable returning an Eloquent model (or `null`).
+- **`model`** - the model treated as the "default" actor for screens that list actors.
 
 See [[Polymorphic Actors]].
 
@@ -72,8 +72,8 @@ See [[Polymorphic Actors]].
 'middleware' => ['web'],
 ```
 
-- **`path`** — the URL prefix the dashboard and API mount under. API routes follow it (`/<path>/api/*`).
-- **`middleware`** — the middleware stack applied to dashboard routes. Trail always appends its `Authorize` gate after these.
+- **`path`** - the URL prefix the dashboard and API mount under. API routes follow it (`/<path>/api/*`).
+- **`middleware`** - the middleware stack applied to dashboard routes. Trail always appends its `Authorize` gate after these.
 
 See [[The Dashboard]].
 
@@ -86,10 +86,10 @@ See [[The Dashboard]].
 ],
 ```
 
-- **`page_views`** — automatic page-view tracking. Off by default. Set it to `true` and Trail pushes
+- **`page_views`** - automatic page-view tracking. Off by default. Set it to `true` and Trail pushes
   its `TrackPageView` middleware onto the `web` group, recording a `page.viewed` event per GET
   request (respecting the `ignore` list).
-- **`ignore`** — URL patterns excluded from automatic capture, so Trail never tracks its own dashboard or your debug tooling.
+- **`ignore`** - URL patterns excluded from automatic capture, so Trail never tracks its own dashboard or your debug tooling.
 
 ## `privacy`
 
@@ -101,9 +101,9 @@ See [[The Dashboard]].
 ],
 ```
 
-- **`anonymize_ip`** — mask the last octet (IPv4) / last blocks (IPv6) before storing. On by default.
-- **`store_ip`** — whether to store the IP at all. Off by default; nothing is stored unless you opt in.
-- **`store_user_agent`** — whether to store the user agent string.
+- **`anonymize_ip`** - mask the last octet (IPv4) / last blocks (IPv6) before storing. On by default.
+- **`store_ip`** - whether to store the IP at all. Off by default; nothing is stored unless you opt in.
+- **`store_user_agent`** - whether to store the user agent string.
 
 See [[Privacy]].
 
@@ -117,4 +117,4 @@ See [[Privacy]].
 ```
 
 How long to keep raw events and pre-computed aggregates, in days. The `trail:prune` command reads
-these and deletes anything older. Schedule it to enforce the window — see [[Commands & Scheduling]].
+these and deletes anything older. Schedule it to enforce the window - see [[Commands & Scheduling]].

@@ -3,16 +3,16 @@ The facade reads like a sentence. You start broad and narrow down with fluent me
 ```php
 use Trail\Trail\Facades\Trail;
 
-// Bare event — actor resolved from the configured resolver (auth user by default)
+// Bare event - actor resolved from the configured resolver (auth user by default)
 Trail::track('dashboard.opened');
 
 // With properties and a numeric value (revenue, duration, score…)
 Trail::track('subscription.created', ['plan' => 'pro'], value: 97.00);
 
-// Attribute to a specific actor — any model works
+// Attribute to a specific actor - any model works
 Trail::for($team)->track('member.invited', ['email' => $email]);
 
-// No actor at all — e.g. a visitor on your landing page
+// No actor at all - e.g. a visitor on your landing page
 Trail::anonymous()->track('landing.cta_clicked');
 
 // Pin a session or attach extra context
@@ -43,9 +43,9 @@ The fluent methods are chainable in any order and each returns a fresh pending e
 track(string $name, array $properties = [], ?float $value = null): ?TrailEvent
 ```
 
-- **`name`** — the event name. Use `domain.action` in lowercase dot.case: `order.placed`, `onboarding.step_completed`. This convention keeps your event list readable and makes funnels trivial to define.
-- **`properties`** — an arbitrary array stored as JSON. Put whatever you want to slice on here. Keep PII out of it (see [[Privacy]]).
-- **`value`** — an optional decimal. Use it for revenue, duration, score — anything you'll sum or average. It's stored with 4 decimal places.
+- **`name`** - the event name. Use `domain.action` in lowercase dot.case: `order.placed`, `onboarding.step_completed`. This convention keeps your event list readable and makes funnels trivial to define.
+- **`properties`** - an arbitrary array stored as JSON. Put whatever you want to slice on here. Keep PII out of it (see [[Privacy]]).
+- **`value`** - an optional decimal. Use it for revenue, duration, score - anything you'll sum or average. It's stored with 4 decimal places.
 
 `track()` returns the created `TrailEvent` model when written synchronously, or `null` when the write is deferred to a queue. Don't rely on the return value unless you're in `sync()` mode.
 
@@ -53,13 +53,13 @@ track(string $name, array $properties = [], ?float $value = null): ?TrailEvent
 
 Both are free-form JSON arrays, but they answer different questions:
 
-- **`properties`** describe the event — *what happened*. `['sku' => 'ABC', 'qty' => 2]`.
-- **`context`** describes the circumstances — *where/how it happened*. `['referrer' => 'newsletter', 'ab_test' => 'b']`.
+- **`properties`** describe the event - *what happened*. `['sku' => 'ABC', 'qty' => 2]`.
+- **`context`** describes the circumstances - *where/how it happened*. `['referrer' => 'newsletter', 'ab_test' => 'b']`.
 
 Use `withContext()` to attach context; it merges, so you can call it more than once.
 
 During a routed HTTP request, Trail also fills `context` automatically with the request `url`,
-`method` and `referrer` — plus the IP and user agent according to your [[Privacy]] settings. Your
+`method` and `referrer` - plus the IP and user agent according to your [[Privacy]] settings. Your
 `withContext()` values are merged on top and win on conflicts. Nothing is captured in console
 commands or queue workers.
 
@@ -83,7 +83,7 @@ Each event has: `uuid`, `name`, `subject_type`, `subject_id`, `session_id`, `pro
 
 ### Fluent read helpers
 
-The facade also exposes a small read API — handy in controllers and Livewire components:
+The facade also exposes a small read API - handy in controllers and Livewire components:
 
 ```php
 Trail::events()->for($user)->between($start, $end)->get();   // Eloquent collection

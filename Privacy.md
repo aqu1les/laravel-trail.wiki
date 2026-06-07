@@ -2,7 +2,7 @@ Privacy is deliberate in Trail, not an afterthought. The defaults are conservati
 
 ## What Trail stores
 
-Trail records event **metadata** — the event name, the properties you choose to pass, the actor, timestamps. It never stores message bodies or page content. Whatever lands in `properties` is whatever *you* put there, so keep PII out of it.
+Trail records event **metadata** - the event name, the properties you choose to pass, the actor, timestamps. It never stores message bodies or page content. Whatever lands in `properties` is whatever *you* put there, so keep PII out of it.
 
 Each event row holds: `name`, `subject_type`/`subject_id`, `session_id`, `properties`, `context`, `value`, `occurred_at`. Nothing else is captured implicitly.
 
@@ -31,7 +31,7 @@ Each event row holds: `name`, `subject_type`/`subject_id`, `session_id`, `proper
 ```
 
 How long raw events and aggregates live. The `trail:prune` command deletes anything past these
-windows — schedule it daily to enforce them. See [[Commands & Scheduling]].
+windows - schedule it daily to enforce them. See [[Commands & Scheduling]].
 
 ## Your responsibility
 
