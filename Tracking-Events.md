@@ -58,10 +58,14 @@ Both are free-form JSON arrays, but they answer different questions:
 
 Use `withContext()` to attach context; it merges, so you can call it more than once.
 
-During a routed HTTP request, Trail also fills `context` automatically with the request `url`,
-`method` and `referrer` - plus the IP and user agent according to your [[Privacy]] settings. Your
-`withContext()` values are merged on top and win on conflicts. Nothing is captured in console
-commands or queue workers.
+During a routed HTTP request, Trail fills `context` automatically with the request `url`, `method`
+and `referrer` - plus IP and user agent according to your [[Privacy]] settings.
+
+In Artisan commands and queue workers Trail captures process-level context instead: `hostname`, `pid`,
+and `command` (the command name, no arguments) by default. `command_arguments` and `server_ip` are
+available but opt-in - see `trail.console` in [[Configuration]].
+
+Your `withContext()` values are merged on top and win on conflicts in both cases.
 
 ## Reading events back
 

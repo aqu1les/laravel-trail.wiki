@@ -107,6 +107,71 @@ See [[The Dashboard]].
 
 See [[Privacy]].
 
+## `console`
+
+```php
+'console' => [
+    'capture_hostname'          => true,
+    'capture_pid'               => true,
+    'capture_command'           => true,
+    'capture_command_arguments' => false,
+    'capture_server_ip'         => false,
+],
+```
+
+Attributes captured when events are tracked from Artisan commands or queue workers.
+
+- **`capture_hostname`** - machine hostname via `gethostname()`. On by default.
+- **`capture_pid`** - process ID of the worker/command. On by default.
+- **`capture_command`** - the Artisan command name (e.g. `queue:work`), without arguments. On by default.
+- **`capture_command_arguments`** - arguments passed to the command (e.g. `--queue=default`). Off by default - arguments can contain sensitive values.
+- **`capture_server_ip`** - IP address of the machine. Off by default.
+
+## `context_capture`
+
+```php
+'context_capture' => \App\Support\MyContextCapture::class,
+```
+
+Swaps the class Trail uses to build context for both HTTP requests and console commands. The class
+must implement `Trail\Trail\Contracts\ContextCaptureContract`:
+
+```php
+use Trail\Trail\Contracts\ContextCaptureContract;
+use Illuminate\Http\Request;
+
+class MyContextCapture implements ContextCaptureContract
+{
+    public function fromRequest(Request $request): array
+    {
+        return ['url' => $request->fullUrl()];
+    }
+
+    public function fromConsole(): array
+    {
+        return ['hostname' => gethostname()];
+    }
+}
+```
+
+If you only want to tweak one method, extend the built-in class and override what you need:
+
+```php
+use Trail\Trail\Support\ContextCapture;
+
+class MyContextCapture extends ContextCapture
+{
+    protected function resolveHostname(): ?string
+    {
+        return 'worker-' . gethostname();
+    }
+}
+```
+
+Register it in your `AppServiceProvider` or set `trail.context_capture` to the class name.
+
+Defaults to `Trail\Trail\Support\ContextCapture`.
+
 ## `retention`
 
 ```php
