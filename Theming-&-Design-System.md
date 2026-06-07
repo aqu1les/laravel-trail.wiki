@@ -2,38 +2,25 @@ Trail ships a small design system: a layer of `--trail-*` CSS custom properties 
 
 The navigable showcase lives at `/trail`.
 
-## Consuming it in a Tailwind v4 build
+## Styled out of the box
 
-Publish the source, then import it after Tailwind:
+The dashboard ships its own pre-compiled stylesheet (`dist/trail.css`) and injects it inline, the same way Laravel Pulse does. Install the package and `/trail` is fully styled in every environment, production included - there is nothing to configure. No Tailwind CDN, no `@source` pointing at `vendor/`, no build step on your side.
+
+You only reach for the rest of this page when you want to *rebrand* the dashboard.
+
+## Theming with a Tailwind v4 build
+
+To retone the dashboard you compile your own copy of the stylesheet and point Trail at it. Publish the source, import it after Tailwind, and override any `--trail-*` token *after* the import:
 
 ```bash
 php artisan vendor:publish --tag="trail-styles"
 ```
 
 ```css
+/* resources/css/app.css */
 @import "tailwindcss";
-@import "trail/styles.css";
-```
-
-`styles.css` is a pure entry point - it only `@import`s the token files, the `@theme` bridge, and the components. That single import brings in everything.
-
-## Without a build
-
-You can also link the stylesheet directly - the dashboard itself does this so it renders on a fresh install with zero `vendor:publish`:
-
-```html
-<link rel="stylesheet" href="trail/styles.css">
-```
-
-The package even serves a concatenated build at `GET /trail/trail.css` for exactly this reason.
-
-## Overriding tokens
-
-Override any `--trail-*` variable *after* the import. Nothing else has to change:
-
-```css
-@import "tailwindcss";
-@import "trail/styles.css";
+@source "../../vendor/aqu1les/laravel-trail/resources/views";  /* the utilities the dashboard uses */
+@import "trail/styles.css";                                     /* tokens + components */
 
 :root {
   --trail-accent:     #6366f1;  /* swap rose for indigo */
@@ -41,6 +28,15 @@ Override any `--trail-*` variable *after* the import. Nothing else has to change
   --trail-font-sans:  'Geist', system-ui, sans-serif;
 }
 ```
+
+`styles.css` is a pure entry point - it only `@import`s the token files, the `@theme` bridge, and the components. Then point Trail at your compiled file:
+
+```php
+// config/trail.php  (or TRAIL_DASHBOARD_CSS)
+'stylesheet' => '/build/assets/app.css', // e.g. Vite::asset('resources/css/app.css')
+```
+
+When `trail.stylesheet` is set, the dashboard loads it instead of the bundled inline stylesheet.
 
 What you can retone this way (full list in the published `tokens/` files):
 

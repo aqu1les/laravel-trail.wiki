@@ -14,7 +14,7 @@ What's shipped, and what's next. No dates.
 - ✅ JSON API - `GET /api/events`, `/api/metrics` (totals, unique subjects, top events, time series), `/api/funnel` (rate, drop-off, overall conversion)
 - ✅ Dashboard auth gate (`Trail::auth(...)`, local-only by default, 403 when denied)
 - ✅ Custom recorders via `RecorderManager::extend()`
-- ✅ The design system - `--trail-*` token layer, Tailwind v4 `@theme` bridge, navigable showcase at `/trail`, CSS served at `/trail/trail.css`, publishable via `--tag=trail-styles`
+- ✅ The design system - `--trail-*` token layer, Tailwind v4 `@theme` bridge, navigable showcase at `/trail`, pre-compiled CSS shipped inline (Pulse pattern, zero config), publishable via `--tag=trail-styles`
 
 ## Coming soon
 
