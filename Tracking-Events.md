@@ -1,0 +1,77 @@
+The facade reads like a sentence. You start broad and narrow down with fluent methods, then call `track()`.
+
+```php
+use Trail\Trail\Facades\Trail;
+
+// Bare event — actor resolved from the configured resolver (auth user by default)
+Trail::track('dashboard.opened');
+
+// With properties and a numeric value (revenue, duration, score…)
+Trail::track('subscription.created', ['plan' => 'pro'], value: 97.00);
+
+// Attribute to a specific actor — any model works
+Trail::for($team)->track('member.invited', ['email' => $email]);
+
+// No actor at all — e.g. a visitor on your landing page
+Trail::anonymous()->track('landing.cta_clicked');
+
+// Pin a session or attach extra context
+Trail::withSession($sessionId)
+    ->withContext(['referrer' => 'newsletter'])
+    ->track('signup.started');
+
+// Force how this one event is written, ignoring the global default
+Trail::sync()->track('payment.captured');
+```
+
+## The methods
+
+| Method | What it does |
+| --- | --- |
+| `for(Model $subject)` | Attribute the event to a specific actor |
+| `anonymous()` | Record with no actor |
+| `withSession(string $id)` | Group events under a session id |
+| `withContext(array $context)` | Attach arbitrary context (merged, callable multiple times) |
+| `sync()` / `queue()` / `ingest()` | Override the recording mode for this call (see [[Recording Modes]]) |
+| `track(string $name, array $properties = [], ?float $value = null)` | Write the event |
+
+The fluent methods are chainable in any order and each returns a fresh pending event, so `Trail::for($team)->withSession($id)->track(...)` and `Trail::withSession($id)->for($team)->track(...)` are equivalent.
+
+## The `track` signature
+
+```php
+track(string $name, array $properties = [], ?float $value = null): ?TrailEvent
+```
+
+- **`name`** — the event name. Use `domain.action` in lowercase dot.case: `order.placed`, `onboarding.step_completed`. This convention keeps your event list readable and makes funnels trivial to define.
+- **`properties`** — an arbitrary array stored as JSON. Put whatever you want to slice on here. Keep PII out of it (see [[Privacy]]).
+- **`value`** — an optional decimal. Use it for revenue, duration, score — anything you'll sum or average. It's stored with 4 decimal places.
+
+`track()` returns the created `TrailEvent` model when written synchronously, or `null` when the write is deferred to a queue. Don't rely on the return value unless you're in `sync()` mode.
+
+## Properties vs. context
+
+Both are free-form JSON arrays, but they answer different questions:
+
+- **`properties`** describe the event — *what happened*. `['sku' => 'ABC', 'qty' => 2]`.
+- **`context`** describes the circumstances — *where/how it happened*. `['referrer' => 'newsletter', 'ab_test' => 'b']`.
+
+Use `withContext()` to attach context; it merges, so you can call it more than once.
+
+## Reading events back
+
+Events are plain Eloquent models. Query them through the actor relation:
+
+```php
+$user->trailEvents()->where('name', 'order.placed')->latest('occurred_at')->get();
+```
+
+Or directly off the model:
+
+```php
+use Trail\Trail\Models\TrailEvent;
+
+TrailEvent::query()->where('name', 'order.placed')->sum('value');
+```
+
+Each event has: `uuid`, `name`, `subject_type`, `subject_id`, `session_id`, `properties`, `context`, `value`, `occurred_at`, `created_at`. `properties` and `context` are cast to arrays; `value` is cast to `decimal:4`; `occurred_at` and `created_at` are Carbon instances.
