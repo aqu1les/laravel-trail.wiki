@@ -5,12 +5,17 @@
 
 ## Install
 
+Trail isn't on Packagist yet. Register the VCS repository, then require the package:
+
 ```bash
-composer require aqu1les/laravel-trail
+composer config repositories.aqu1les/laravel-trail vcs https://github.com/aqu1les/laravel-trail.git
+composer require aqu1les/laravel-trail -W
 php artisan migrate
 ```
 
-That's the whole install. Trail's migrations are auto-loaded, so `migrate` creates the `trail_events` and `trail_aggregates` tables with no publish step. The service provider auto-registers the routes, the `Trail` facade, and the maintenance schedule. There's nothing to add to `config/app.php`.
+The `-W` flag lets Composer update dependencies as needed to satisfy requirements.
+
+Trail's migrations are auto-loaded, so `migrate` creates the `trail_events` and `trail_aggregates` tables with no publish step. The service provider auto-registers the routes, the `Trail` facade, and the maintenance schedule. There's nothing to add to `config/app.php`.
 
 ## Guided install (optional)
 
