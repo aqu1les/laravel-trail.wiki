@@ -185,6 +185,26 @@ Register it in your `AppServiceProvider` or set `trail.context_capture` to the c
 
 Defaults to `Trail\Trail\Support\ContextCapture`.
 
+## `branding`
+
+```php
+'branding' => [
+    'footer_view' => 'trail::partials.sidebar-footer',
+    'back_url'    => env('TRAIL_BACK_URL'),
+    'back_label'  => 'Voltar ao app',
+],
+```
+
+Controls the dashboard sidebar footer.
+
+- `footer_view` - the Blade view rendered at the bottom of the sidebar. The default
+  footer shows the authenticated user (initials, name, email), a theme toggle, and the
+  optional back link. Point this at your own view, or publish and edit the bundled one -
+  see [[Theming & Design System]].
+- `back_url` - the target for the "back to your app" link. When it is `null` (the default,
+  unless you set `TRAIL_BACK_URL`), the link is hidden entirely.
+- `back_label` - the text for that link.
+
 ## `retention`
 
 ```php

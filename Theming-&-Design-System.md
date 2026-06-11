@@ -69,6 +69,33 @@ Dark is the default theme. Light and dark are both defined; the dark palette act
 
 `color-scheme` is set per theme, so form controls and scrollbars match.
 
+## Overriding the sidebar footer
+
+The token layer rebrands colors and type; the sidebar footer is the one piece of *markup*
+you can replace. By default it renders the authenticated user (initials, name, email), a
+theme toggle, and an optional "back to your app" link.
+
+Publish the bundled view and edit it in place:
+
+```bash
+php artisan vendor:publish --tag="trail-views"
+```
+
+That writes `resources/views/vendor/trail/partials/sidebar-footer.blade.php`, which Trail
+renders instead of its own copy. Or leave the bundled view alone and point
+`trail.branding.footer_view` at a view of your own:
+
+```php
+// config/trail.php
+'branding' => [
+    'footer_view' => 'admin.trail-footer',
+],
+```
+
+The back link is driven by config, so for the common case - just adding a way back to your
+app - you do not need to publish anything; set `trail.branding.back_url` (or `TRAIL_BACK_URL`)
+and `back_label`. See [[Configuration]].
+
 ## Where it renders
 
 The `/trail` route renders the design-system showcase - a navigable page that proves the token layer and the `.trail-*` component classes render correctly. Use it as a live reference while theming. The data screens that will be built on top of it are still **Coming soon** (see [[The Dashboard]]).
