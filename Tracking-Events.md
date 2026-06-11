@@ -59,7 +59,10 @@ Both are free-form JSON arrays, but they answer different questions:
 Use `withContext()` to attach context; it merges, so you can call it more than once.
 
 During a routed HTTP request, Trail fills `context` automatically with the request `url`, `method`
-and `referrer` - plus IP and user agent according to your [[Privacy]] settings.
+and `referrer` - plus IP and user agent according to your [[Privacy]] settings. When UTM parameters
+are present in the query string, `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, and
+`utm_content` are captured as additional flat context keys. Only parameters actually present in the
+URL are included.
 
 In Artisan commands and queue workers Trail captures process-level context instead: `hostname`, `pid`,
 and `command` (the command name, no arguments) by default. `command_arguments` and `server_ip` are

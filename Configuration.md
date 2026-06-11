@@ -82,14 +82,22 @@ See [[The Dashboard]].
 ```php
 'auto_track' => [
     'page_views' => false,
+    'event_name' => 'page.viewed',
     'ignore'     => ['trail*', 'horizon*', 'telescope*', 'livewire*', '_debugbar*'],
 ],
 ```
 
 - **`page_views`** - automatic page-view tracking. Off by default. Set it to `true` and Trail pushes
-  its `TrackPageView` middleware onto the `web` group, recording a `page.viewed` event per GET
-  request (respecting the `ignore` list).
+  its `TrackPageView` middleware onto the `web` group, recording an event per GET request
+  (respecting the `ignore` list).
+- **`event_name`** - the event name the `TrackPageView` middleware records. Defaults to `page.viewed`.
+  The Timeline and Events dashboard screens read this value to power the page-view hide toggle - change
+  it here and the toggle follows automatically.
 - **`ignore`** - URL patterns excluded from automatic capture, so Trail never tracks its own dashboard or your debug tooling.
+
+If you published the config before this key was added, you do not need to re-publish. Trail deep-merges
+package defaults under your published file, so `event_name` is available automatically with its default
+value. Edit it only when you want a different name.
 
 ## `privacy`
 
@@ -134,7 +142,12 @@ Attributes captured when events are tracked from Artisan commands or queue worke
 ```
 
 Swaps the class Trail uses to build context for both HTTP requests and console commands. The class
-must implement `Trail\Trail\Contracts\ContextCaptureContract`:
+must implement `Trail\Trail\Contracts\ContextCaptureContract`.
+
+The built-in `ContextCapture` automatically extracts UTM parameters (`utm_source`, `utm_medium`,
+`utm_campaign`, `utm_term`, `utm_content`) as flat context keys when they are present in the
+query string. This applies to every HTTP-context event, including `page.viewed` and any other
+event tracked during a request. Keys are omitted when the corresponding parameter is absent.
 
 ```php
 use Trail\Trail\Contracts\ContextCaptureContract;
