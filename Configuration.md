@@ -89,7 +89,9 @@ See [[The Dashboard]].
 
 - **`page_views`** - automatic page-view tracking. Off by default. Set it to `true` and Trail pushes
   its `TrackPageView` middleware onto the `web` group, recording an event per GET request
-  (respecting the `ignore` list).
+  (respecting the `ignore` list). Each event carries a `path` property, plus a `route` property
+  with the matched route name when the route is named (omitted for unnamed routes). The request
+  URL, method, and referrer are already captured as context, so they are not duplicated here.
 - **`event_name`** - the event name the `TrackPageView` middleware records. Defaults to `page.viewed`.
   The Timeline and Events dashboard screens read this value to power the page-view hide toggle - change
   it here and the toggle follows automatically.
