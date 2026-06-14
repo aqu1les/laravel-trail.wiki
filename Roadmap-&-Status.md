@@ -15,10 +15,13 @@ What's shipped, and what's next. No dates.
 - ✅ Dashboard auth gate (`Trail::auth(...)`, local-only by default, 403 when denied)
 - ✅ Custom recorders via `RecorderManager::extend()`
 - ✅ The design system - `--trail-*` token layer, Tailwind v4 `@theme` bridge, navigable showcase at `/trail`, pre-compiled CSS shipped inline (Pulse pattern, zero config), publishable via `--tag=trail-styles`
+- ✅ Browser / SPA event capture - `POST /api/ingest` batch endpoint, publishable TypeScript client (`--tag=trail-js`), separate view/write gates (`Trail::ingestUsing`), `Trail::routes()` + `register_routes` for route customization. See [[Browser Tracking]]
 
 ## Coming soon
 
 - ⏳ The visual dashboard screens - Overview, Events explorer, Funnels, Subject timeline (the read helpers and JSON API that feed them are already live)
+- ⏳ A published npm package for the browser client (`@trail/vue`)
+- ⏳ Decoupled / cross-origin capture (public write key + CORS) and client-side `identify()`
 - ⏳ Pluggable storage drivers (e.g. ClickHouse) for very high volume
 
 Anything marked **Coming soon** elsewhere in this wiki maps to this list. The frozen JSON API contract means new fields land additively - nothing already published gets renamed or removed.

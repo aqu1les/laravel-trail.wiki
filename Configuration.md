@@ -73,9 +73,55 @@ See [[Polymorphic Actors]].
 ```
 
 - **`path`** - the URL prefix the dashboard and API mount under. API routes follow it (`/<path>/api/*`).
-- **`middleware`** - the middleware stack applied to dashboard routes. Trail always appends its `Authorize` gate after these.
+- **`middleware`** - the middleware stack applied to every Trail route. On top of this, Trail adds its
+  `Authorize` gate per route: the `view` gate (`Trail::auth`) on the dashboard and read API, and the
+  `ingest` gate (`Trail::ingestUsing`) on the browser write endpoint. See [[Browser Tracking]].
 
 See [[The Dashboard]].
+
+## `register_routes`
+
+```php
+'register_routes' => env('TRAIL_ROUTES', true),
+```
+
+Whether Trail registers its routes automatically. Set it to `false` to take over registration
+yourself - call `Trail::routes()` inside your own route group to control the prefix, middleware, and
+domain (Horizon/Pulse pattern). See [[Browser Tracking]] for an example.
+
+## `api`
+
+```php
+'api' => [
+    'enabled' => env('TRAIL_API', true),
+],
+```
+
+Master switch for the JSON API (both the read endpoints and the browser write endpoint). Set
+`enabled` to `false` to remove the whole API layer and keep only the dashboard screens.
+
+## `browser`
+
+```php
+'browser' => [
+    'enabled'        => env('TRAIL_BROWSER', true),
+    'recorder'       => null,      // null = the global recorder; recommended 'ingest'
+    'max_batch'      => 50,
+    'rate_limit'     => '120,1',   // attempts,minutes per user / session / IP
+    'allowed_events' => null,      // optional name allowlist (null = allow any)
+],
+```
+
+Settings for browser/SPA event capture via `POST /<path>/api/ingest`. See [[Browser Tracking]].
+
+- **`enabled`** - a finer gate than `api.enabled`: `false` keeps the read API but stops browser
+  writes.
+- **`recorder`** - which recorder accepted events route through. `null` uses `trail.recorder`;
+  `'ingest'` is recommended for high volume - see [[Recording Modes]].
+- **`max_batch`** - the most events accepted in a single request.
+- **`rate_limit`** - `"attempts,minutes"`, keyed by authenticated user, else session, else IP.
+- **`allowed_events`** - an optional allowlist; events whose name is not in it are dropped. `null`
+  allows any name.
 
 ## `auto_track`
 
