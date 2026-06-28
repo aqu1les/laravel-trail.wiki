@@ -14,6 +14,7 @@
 **Dashboard**
 - [[The Dashboard]]
 - [[JSON API Reference]]
+- [[Dashboard MCP]]
 - [[Theming & Design System]]
 
 **Reference**

@@ -16,6 +16,7 @@ What's shipped, and what's next. No dates.
 - ✅ Custom recorders via `RecorderManager::extend()`
 - ✅ The design system - `--trail-*` token layer, Tailwind v4 `@theme` bridge, navigable showcase at `/trail`, pre-compiled CSS shipped inline (Pulse pattern, zero config), publishable via `--tag=trail-styles`
 - ✅ Browser / SPA event capture - `POST /api/ingest` batch endpoint, publishable TypeScript client (`--tag=trail-js`), separate view/write gates (`Trail::ingestUsing`), `Trail::routes()` + `register_routes` for route customization. See [[Browser Tracking]]
+- ✅ Dashboard MCP - owner-facing, read-only MCP server (`trail_catalog`, `trail_metrics`, `trail_funnel`, `trail_events` + `trail_analysis` prompt) on a stateless `/mcp/trail` route with its own token gate (`Trail::mcpUsing`). Optional `laravel/mcp` dependency, off by default. See [[Dashboard MCP]]
 
 ## Coming soon
 
