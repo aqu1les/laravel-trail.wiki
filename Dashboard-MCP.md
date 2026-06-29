@@ -89,6 +89,22 @@ URL:    https://your-app.com/mcp/trail
 Header: Authorization: Bearer your-long-random-token
 ```
 
+For Claude Code, add it from the terminal with one command:
+
+```bash
+claude mcp add --transport http trail https://your-app.com/mcp/trail \
+  --header "Authorization: Bearer your-long-random-token"
+```
+
+Locally, point it at your dev server instead (the gate already allows `local`):
+
+```bash
+claude mcp add --transport http trail http://localhost:8000/mcp/trail \
+  --header "Authorization: Bearer your-long-random-token"
+```
+
+Confirm it connected with `claude mcp list`.
+
 Once connected, load the `trail_analysis` prompt first - it tells the model how to use the tools -
 then ask your questions in natural language.
 
