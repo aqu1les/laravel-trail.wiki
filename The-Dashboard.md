@@ -2,18 +2,20 @@ Trail ships an embedded dashboard under `/trail` (configurable via `trail.path`)
 
 ## The screens
 
-Three screens are built today, all on your real tracking data.
+Four screens are built today, all on your real tracking data.
 
 | Route | Screen | What it shows |
 | --- | --- | --- |
 | `GET /trail` | **Overview** | Totals, unique actors, a time series with hour/day/week granularity, top events and most-active actors |
 | `GET /trail/events` | **Events** | A filterable, live-updating stream with a payload drawer (properties, context, raw JSON) |
+| `GET /trail/paths` | **Paths** | The real ordered journeys actors took after a start event, one row per actor. See [[Paths]] |
 | `GET /trail/timeline` | **Subject Timeline** | Every event of a single actor, grouped by day, with inline payload expansion |
 | `GET /trail/design-system` | **Design System** | The token layer and `.trail-*` components showcase |
 
-Page-view events are hidden by default on the Events and Timeline screens; a toggle button reveals them.
+Page-view events are hidden by default on the Events and Timeline screens, and are never part of a
+path on the Paths screen; a toggle button reveals them where applicable.
 
-In your `local` environment only, every screen also has a **demo** version under `/trail/demo/*` (`/trail/demo`, `/trail/demo/events`, `/trail/demo/timeline`) that renders sample data, so you can preview the UI before any real events land.
+In your `local` environment only, every screen also has a **demo** version under `/trail/demo/*` (`/trail/demo`, `/trail/demo/events`, `/trail/demo/paths`, `/trail/demo/timeline`) that renders sample data, so you can preview the UI before any real events land.
 
 **Funnels** is the one screen still on the roadmap. The funnel data is already available through [[JSON API Reference]] (`GET /trail/api/funnel`) and the [[Dashboard MCP]] (`trail_funnel`); only the visual screen is pending. See [[Roadmap & Status]].
 
@@ -40,6 +42,17 @@ Every filter on the Overview, Events and Timeline screens is reflected in the qu
 ```
 /trail/events?since=30d&q=checkout&events[]=order.placed&actor=App\Models\User|42
 ```
+
+**Paths** (`/trail/paths`)
+
+| Param | Values | Meaning |
+| --- | --- | --- |
+| `since` | `today`, `7d`, `30d` | Time window. Defaults to `7d`. |
+| `start` | an event name | The cohort's start event. Defaults to the busiest event name in the window. |
+| `end` | an event name | Optional terminus. Absent means "any path, however it ended". |
+| `page` | a number | Pagination |
+
+See [[Paths]] for how the cohort, truncation and empty states work.
 
 **Subject Timeline** (`/trail/timeline`)
 

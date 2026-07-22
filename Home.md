@@ -30,6 +30,7 @@ The data you'd want to answer "who churned, and what did they do right before" a
 
 **Dashboard**
 - [[The Dashboard]] - the routes Trail registers under `/trail`.
+- [[Paths]] - the real ordered journeys actors took after a start event.
 - [[JSON API Reference]] - `events`, `metrics`, `funnel`.
 - [[Theming & Design System]] - the `--trail-*` token layer and Tailwind v4 bridge.
 

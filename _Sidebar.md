@@ -13,6 +13,7 @@
 
 **Dashboard**
 - [[The Dashboard]]
+- [[Paths]]
 - [[JSON API Reference]]
 - [[Dashboard MCP]]
 - [[Theming & Design System]]
