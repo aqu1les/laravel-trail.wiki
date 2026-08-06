@@ -161,8 +161,8 @@ Route::domain('admin.example.com')->middleware(['web', 'auth'])->group(function 
 ## Page views: pick one source
 
 If you enable the server-side `page_views` auto-capture (see [[Configuration]]), do not also turn on
-the client's `autoPageViews`. Inertia visits are real Laravel requests and already pass through the
-`TrackPageView` middleware, so enabling both double-counts. Pick server-side or client-side, not both.
+the client's `autoPageViews`. See [[Navigation-Tracking]] for what counts as a Navigation, the
+override, and the known limitations of each source.
 
 ## Migrating from Amplitude
 

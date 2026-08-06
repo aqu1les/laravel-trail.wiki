@@ -7,6 +7,7 @@
 **Usage**
 - [[Tracking Events]]
 - [[Browser Tracking]]
+- [[Navigation Tracking|Navigation-Tracking]]
 - [[Polymorphic Actors]]
 - [[Recording Modes]]
 - [[Commands & Scheduling]]

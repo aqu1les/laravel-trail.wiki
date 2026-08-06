@@ -134,14 +134,17 @@ Settings for browser/SPA event capture via `POST /<path>/api/ingest`. See [[Brow
 ```
 
 - **`page_views`** - automatic page-view tracking. Off by default. Set it to `true` and Trail pushes
-  its `TrackPageView` middleware onto the `web` group, recording an event per GET request
-  (respecting the `ignore` list). Each event carries a `path` property, plus a `route` property
-  with the matched route name when the route is named (omitted for unnamed routes). The request
-  URL, method, and referrer are already captured as context, so they are not duplicated here.
+  its `TrackPageView` middleware onto the `web` group, recording an event per Navigation (see
+  [[Navigation-Tracking]]) (respecting the `ignore` list). Each event carries a `path` property, plus
+  a `route` property with the matched route name when the route is named (omitted for unnamed
+  routes). The request URL, method, and referrer are already captured as context, so they are not
+  duplicated here.
 - **`event_name`** - the event name the `TrackPageView` middleware records. Defaults to `page.viewed`.
   The Timeline and Events dashboard screens read this value to power the page-view hide toggle - change
   it here and the toggle follows automatically.
-- **`ignore`** - URL patterns excluded from automatic capture, so Trail never tracks its own dashboard or your debug tooling.
+- **`ignore`** - URL patterns excluded from automatic capture, so Trail never tracks its own dashboard
+  or your debug tooling. It applies even when you register an override closure via
+  `Trail::trackPageViewsUsing()` - see [[Navigation-Tracking]].
 
 If you published the config before this key was added, you do not need to re-publish. Trail deep-merges
 package defaults under your published file, so `event_name` is available automatically with its default
