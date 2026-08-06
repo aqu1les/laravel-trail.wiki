@@ -19,7 +19,7 @@ row that matches decides:
 | 2 | `X-Inertia` present, and none of `X-Inertia-Partial-Data`, `X-Inertia-Partial-Except`, `X-Inertia-Partial-Component`, `Cache-Control: no-cache`, or `Purpose: prefetch` | Navigation |
 | 3 | `X-Livewire-Navigate` present | Navigation |
 | 4 | `Sec-Fetch-Dest: document` | Navigation |
-| 5 | No `Sec-Fetch-*` header at all, and `Accept` contains `text/html` | Navigation |
+| 5 | `Sec-Fetch-Dest` absent, and `Accept` contains `text/html` | Navigation |
 | 6 | None of the above | Not a Navigation |
 
 Order matters and is not incidental. A real Inertia visit and a real Livewire visit are both XHR
@@ -82,6 +82,12 @@ track the dashboard can empty `ignore` in config as well.
   not do. The closure above, which receives the `Response`, is the fix for apps that care.
 - **A client that sends neither `Sec-Fetch-*` nor `Accept: text/html` is not counted.** This drops
   most bots and scanners, which is desirable, and would also drop an exotic non-browser client.
+- **A prerendered page's real Navigation goes uncounted.** Browser-level prerender (Chrome
+  speculation rules) sends `Sec-Fetch-Dest: document` with `Sec-Purpose: prefetch;prerender`, which
+  is excluded so the speculative load itself is not recorded. If the actor then does navigate to
+  that page, the browser serves it from the prerender cache without a second request, so the
+  genuine Navigation is never seen by the server and is not counted either. This is accepted: the
+  alternative is counting every speculative prefetch as a Navigation, which is worse.
 
 ## Page views: pick one source
 
