@@ -49,6 +49,19 @@ php artisan trail:prune
 Deletes events older than `retention.events_days` and aggregates older than
 `retention.aggregates_days` (see [[Configuration]]).
 
+### `php artisan about`
+
+Trail adds its own section to Laravel's `about` command, so you can check how it is configured in
+an environment without opening `config/trail.php`:
+
+```bash
+php artisan about --only=trail
+```
+
+It shows the installed version, the recorder (`sync|queue|ingest`), the database connection, the
+dashboard path, whether the JSON API, page-view tracking and the Dashboard MCP are on, whether an MCP
+token is configured (only ever "set" / "not set", never the value) and the event retention window.
+
 ## Scheduling
 
 You don't wire these up - Trail auto-registers them on the scheduler: `trail:aggregate` hourly and
