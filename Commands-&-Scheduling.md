@@ -40,6 +40,11 @@ Rolls raw events up into the `trail_aggregates` table (count, unique subjects, s
 bucket. `--period` is `hour|day|week|month` (default `day`); `--since` is how far back to recompute
 (default `2 days`). It's idempotent - re-running it updates existing buckets via upsert.
 
+The window always covers whole buckets: it starts at the beginning of the bucket that holds
+`now - since` and ends at the end of the current one. With `--period=day --since="2 days"` at 12:00,
+the oldest day is recomputed from its midnight, so its stored count is never replaced by a partial
+one. Events are read in chunks, so a large window does not load every event into memory at once.
+
 ### `trail:prune`
 
 ```bash
@@ -65,7 +70,9 @@ token is configured (only ever "set" / "not set", never the value) and the event
 ## Scheduling
 
 You don't wire these up - Trail auto-registers them on the scheduler: `trail:aggregate` hourly and
-`trail:prune` daily. Toggle either off in config:
+`trail:prune` daily, both with `onOneServer()` and `withoutOverlapping()` so an app that runs the
+scheduler on several servers does not run them twice at once. Both need a cache store that supports
+atomic locks (redis, database, memcached, dynamodb, file or array). Toggle either off in config:
 
 ```php
 // config/trail.php
