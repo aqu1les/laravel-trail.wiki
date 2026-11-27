@@ -107,6 +107,9 @@ Master switch for the JSON API (both the read endpoints and the browser write en
     'enabled'        => env('TRAIL_BROWSER', true),
     'recorder'       => null,      // null = the global recorder; recommended 'ingest'
     'max_batch'      => 50,
+    'max_payload_bytes'    => 65536, // larger request bodies get 413
+    'max_properties_bytes' => 8192,  // JSON-encoded size of one event's properties
+    'max_properties_depth' => 5,     // nesting depth of one event's properties
     'rate_limit'     => '120,1',   // attempts,minutes per user / session / IP
     'allowed_events' => null,      // optional name allowlist (null = allow any)
 ],
@@ -119,6 +122,10 @@ Settings for browser/SPA event capture via `POST /<path>/api/ingest`. See [[Brow
 - **`recorder`** - which recorder accepted events route through. `null` uses `trail.recorder`;
   `'ingest'` is recommended for high volume - see [[Recording Modes]].
 - **`max_batch`** - the most events accepted in a single request.
+- **`max_payload_bytes`** - the largest request body accepted; anything bigger is rejected with
+  `413` before it is parsed.
+- **`max_properties_bytes`** / **`max_properties_depth`** - caps on one event's `properties`
+  (JSON-encoded size, nesting depth). An event over either cap is skipped.
 - **`rate_limit`** - `"attempts,minutes"`, keyed by authenticated user, else session, else IP.
 - **`allowed_events`** - an optional allowlist; events whose name is not in it are dropped. `null`
   allows any name.

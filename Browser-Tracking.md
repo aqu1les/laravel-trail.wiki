@@ -51,6 +51,7 @@ createTrail({
   flushAt: 20,                   // flush after N buffered events
   flushInterval: 5000,           // flush every N ms
   maxBufferSize: 1000,           // hard cap; oldest events drop beyond it
+  maxBatch: 50,                  // events per request; keep <= trail.browser.max_batch
   autoPageViews: false,          // emit a page-view on Inertia navigations
   pageViewEvent: 'page.viewed',
   router,                        // the Inertia router, required for autoPageViews
@@ -59,8 +60,10 @@ createTrail({
 
 Flushing happens on three triggers: the buffer reaching `flushAt`, the `flushInterval` timer, and
 page hide (`visibilitychange` to hidden, `pagehide`) via `navigator.sendBeacon`, so the last events
-survive a tab close. A failed network flush keeps its events for the next attempt, bounded by
-`maxBufferSize`. CSRF is automatic: the `X-XSRF-TOKEN` header on normal flushes, and a `_token`
+survive a tab close. Each request carries at most `maxBatch` events; a larger buffer goes out in
+several requests. A flush that fails on the network, with a `5xx`, `408`, or `429` keeps its events
+for the next attempt, bounded by `maxBufferSize`. A batch the server rejects for good (`413`, `422`,
+`403`) is dropped, so one bad batch cannot block the queue. CSRF is automatic: the `X-XSRF-TOKEN` header on normal flushes, and a `_token`
 field in the beacon body on unload (Laravel's `VerifyCsrfToken` accepts both).
 
 ## The endpoint
@@ -85,7 +88,10 @@ field in the beacon body on unload (Laravel's `VerifyCsrfToken` accepts both).
 - **`occurred_at`** is the browser timestamp, so batching or offline use does not skew timing. The
   server clamps timestamps that are far in the future or absurdly old back to "now".
 - **`session_id`** is a stable anonymous id the client keeps in `localStorage`. Absent, the server
-  falls back to the Laravel session id.
+  falls back to the Laravel session id. At most 255 characters.
+- **`value`** must fit the `decimal(20, 4)` column: its absolute value stays below `1e16`.
+- **`properties`** is capped by `browser.max_properties_bytes` (JSON-encoded size, default 8 KB)
+  and `browser.max_properties_depth` (nesting, default 5).
 
 The server owns identity and context. It resolves the subject from your auth guard (anonymous
 visitors are tied together by `session_id`) and captures url, referrer, utm, user agent, and an
@@ -94,9 +100,12 @@ an optional value, and a timestamp.
 
 > Keep PII out of `properties`. They are developer-controlled and stored as-is.
 
-Responses: `202` with `{ "accepted": N }` on success, `422` for a malformed batch, `429` when rate
-limited. Individually invalid events in an otherwise valid batch are skipped, not fatal - a single
-bad event never fails the request.
+Responses: `202` with `{ "accepted": N }` on success, `413` when the body exceeds
+`browser.max_payload_bytes` (default 64 KB), `422` for a malformed batch or one larger than
+`browser.max_batch`, `429` when rate limited. Individually invalid events in an otherwise valid
+batch (bad name, oversized `session_id`, out-of-range `value`, oversized or too-deep `properties`)
+are skipped, not fatal - a single bad event never fails the request, and none of them reach the
+queue as a job doomed to fail.
 
 ## Read vs write access
 
@@ -130,6 +139,9 @@ Applying the dashboard gate to `/api/ingest` would silently block all browser ca
     'enabled'        => env('TRAIL_BROWSER', true),
     'recorder'       => null,      // null = the global recorder; recommended 'ingest'
     'max_batch'      => 50,
+    'max_payload_bytes'    => 65536, // larger request bodies get 413
+    'max_properties_bytes' => 8192,  // JSON-encoded size of one event's properties
+    'max_properties_depth' => 5,     // nesting depth of one event's properties
     'rate_limit'     => '120,1',   // attempts,minutes per user / session / IP
     'allowed_events' => null,      // optional name allowlist (null = allow any)
 ],
