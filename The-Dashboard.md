@@ -75,7 +75,7 @@ use Trail\Trail\Trail;
 Trail::auth(fn ($request) => $request->user()?->isAdmin() ?? false);
 ```
 
-Same idea as Horizon and Telescope. The callback receives the request and returns a boolean. If the gate says no, the request gets a **403** - this covers every screen and every read API endpoint under `/trail`. The dashboard's CSS ships inline, so there is no separate stylesheet route to protect.
+Same idea as Horizon and Telescope. The callback receives the request and returns a boolean. If the gate says no, the request gets a **403** - this covers every screen and every read API endpoint under `/trail`. The gate also runs on each Livewire update a screen sends (filters, live refresh, drawer), not only on the first page load, so a revoked admin cannot keep driving an already-open tab. The dashboard's CSS ships inline, so there is no separate stylesheet route to protect.
 
 When no callback is registered, the gate falls back to "allow only in `local`."
 
