@@ -32,6 +32,7 @@ Trail::sync()->track('payment.captured');
 | `anonymous()` | Record with no actor |
 | `withSession(string $id)` | Group events under a session id |
 | `withContext(array $context)` | Attach arbitrary context (merged, callable multiple times) |
+| `withoutContext()` | Skip the automatic request/console context for this call |
 | `sync()` / `queue()` / `ingest()` | Override the recording mode for this call (see [[Recording Modes]]) |
 | `track(string $name, array $properties = [], ?float $value = null)` | Write the event |
 
@@ -69,6 +70,12 @@ and `command` (the command name, no arguments) by default. `command_arguments` a
 available but opt-in - see `trail.console` in [[Configuration]].
 
 Your `withContext()` values are merged on top and win on conflicts in both cases.
+
+Call `withoutContext()` when the event is about someone other than whoever made the current request, such as a webhook or a visitor's form submission attributed to the page owner. The automatic context is skipped; anything you pass to `withContext()` is still stored.
+
+```php
+Trail::for($pageOwner)->withoutContext()->track('lead.captured', ['form' => 'contact']);
+```
 
 ## Reading events back
 
